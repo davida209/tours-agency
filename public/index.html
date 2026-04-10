@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Yucatán Explorer Tours — Experiencias auténticas en el corazón de la Península de Yucatán. Arqueología, naturaleza, aventura y cultura maya." />
+  <meta name="keywords" content="tours Mérida, Chichén Itzá, cenotes Yucatán, flamingos Celestún, turismo Yucatán" />
+  <meta property="og:title" content="Yucatán Explorer Tours" />
+  <meta property="og:description" content="Tours auténticos en Yucatán: arqueología maya, cenotes, naturaleza y gastronomía." />
+  <meta property="og:type" content="website" />
+  <title>Yucatán Explorer Tours — Mérida, México</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- ── NAVEGACIÓN ─────────────────────────────────────────────── -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#inicio" class="nav-logo">
+        <span class="logo-symbol">✦</span>
+        <span class="logo-text">Yucatán Explorer</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tours" class="nav-link">Tours</a></li>
+        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="#contacto" class="nav-cta">Reservar ahora</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ── HERO ───────────────────────────────────────────────────── -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb--1"></div>
+      <div class="hero-orb hero-orb--2"></div>
+      <div class="hero-pattern"></div>
+    </div>
+    <div class="hero-content container">
+      <p class="hero-eyebrow">Mérida, Yucatán · México</p>
+      <h1 class="hero-title">
+        El alma maya<br>
+        <em>te espera</em>
+      </h1>
+      <p class="hero-subtitle">
+        Tours privados y grupales a las maravillas de Yucatán.<br>
+        Cenotes, arqueología, naturaleza y gastronomía auténtica.
+      </p>
+      <div class="hero-actions">
+        <a href="#tours" class="btn btn-primary">Ver todos los tours</a>
+        <a href="#nosotros" class="btn btn-ghost">¿Por qué elegirnos?</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">+2,400</span>
+          <span class="stat-label">Viajeros felices</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Destinos únicos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number">4.9★</span>
+          <span class="stat-label">Calificación media</span>
+        </div>
+      </div>
+    </div>
+    <a href="#tours" class="hero-scroll" aria-label="Desplazarse hacia abajo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- ── TOURS / CATÁLOGO ───────────────────────────────────────── -->
+  <section class="section tours-section" id="tours">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Nuestras experiencias</p>
+        <h2 class="section-title">Catálogo de tours</h2>
+        <p class="section-desc">Cada tour es diseñado para que vivas Yucatán como un lugareño, con guías apasionados y grupos pequeños.</p>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="arqueologia">Arqueología</button>
+        <button class="filter-btn" data-filter="naturaleza">Naturaleza</button>
+        <button class="filter-btn" data-filter="aventura">Aventura</button>
+        <button class="filter-btn" data-filter="cultura">Cultura</button>
+        <select class="filter-sort" id="filterSort" aria-label="Ordenar por">
+          <option value="">Ordenar por</option>
+          <option value="price_asc">Precio: menor a mayor</option>
+          <option value="price_desc">Precio: mayor a menor</option>
+          <option value="rating">Mejor valorados</option>
+          <option value="name">Nombre A–Z</option>
+        </select>
+      </div>
+
+      <!-- Grid de tours -->
+      <div class="tours-grid" id="toursGrid">
+        <div class="tours-loading" id="toursLoading">
+          <div class="loading-spinner"></div>
+          <p>Cargando experiencias...</p>
+        </div>
+      </div>
+
+      <div class="tours-empty hidden" id="toursEmpty">
+        <p>No se encontraron tours con ese filtro.</p>
+        <button class="btn btn-outline" onclick="resetFilters()">Ver todos los tours</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MODAL DETALLE TOUR ─────────────────────────────────────── -->
+  <div class="modal-overlay" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── NOSOTROS ───────────────────────────────────────────────── -->
+  <section class="section nosotros-section" id="nosotros">
+    <div class="container">
+      <div class="nosotros-grid">
+        <div class="nosotros-visual">
+          <div class="nosotros-card-stack">
+            <div class="nc nc--1">
+              <span class="nc-icon">🏛️</span>
+              <span>Patrimonio UNESCO</span>
+            </div>
+            <div class="nc nc--2">
+              <span class="nc-icon">🦩</span>
+              <span>Reservas naturales</span>
+            </div>
+            <div class="nc nc--3">
+              <span class="nc-icon">💧</span>
+              <span>Cenotes únicos</span>
+            </div>
+          </div>
+          <div class="nosotros-badge">
+            <span class="badge-number">8</span>
+            <span class="badge-text">años<br>de experiencia</span>
+          </div>
+        </div>
+        <div class="nosotros-content">
+          <p class="section-eyebrow">Quiénes somos</p>
+          <h2 class="section-title">Nacidos en Yucatán,<br><em>apasionados por compartirlo</em></h2>
+          <p class="nosotros-text">Somos un equipo de guías certificados yucatecos que creemos que el mejor turismo es el que conecta al viajero con la cultura, la gente y la tierra de forma auténtica.</p>
+          <p class="nosotros-text">Trabajamos con grupos pequeños para garantizar una experiencia personalizada, sin las aglomeraciones de los tours masivos. Cada salida es cuidadosamente planificada.</p>
+          <ul class="nosotros-features">
+            <li><span class="feature-icon">✦</span> Guías nativos con certificación SECTUR</li>
+            <li><span class="feature-icon">✦</span> Grupos máximo de 8–15 personas</li>
+            <li><span class="feature-icon">✦</span> Transporte climatizado de última generación</li>
+            <li><span class="feature-icon">✦</span> Cancelación gratuita hasta 48 hrs antes</li>
+            <li><span class="feature-icon">✦</span> Atención personalizada en español e inglés</li>
+          </ul>
+          <a href="#contacto" class="btn btn-primary">Consultar disponibilidad</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIOS ────────────────────────────────────────────── -->
+  <section class="section testimonios-section">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Lo que dicen nuestros viajeros</p>
+        <h2 class="section-title">Experiencias reales</h2>
+      </div>
+      <div class="testimonios-grid">
+        <div class="testimonio-card">
+          <div class="testimonio-stars">★★★★★</div>
+          <p class="testimonio-text">"El tour a Chichén Itzá fue simplemente magnífico. El guía conocía cada rincón y la historia como si la hubiera vivido. El cenote privado al final fue un regalo inesperado."</p>
+          <div class="testimonio-author">
+            <div class="author-avatar">MR</div>
+            <div>
+              <strong>María Rodríguez</strong>
+              <span>Ciudad de México · Mayo 2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonio-card testimonio-card--featured">
+          <div class="testimonio-stars">★★★★★</div>
+          <p class="testimonio-text">"We did the flamingo tour in Celestún and it was beyond words. Thousands of pink flamingos, fresh seafood by the beach and a guide that made us feel like family. 100% recommended."</p>
+          <div class="testimonio-author">
+            <div class="author-avatar">JT</div>
+            <div>
+              <strong>James Thompson</strong>
+              <span>New York, USA · Marzo 2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonio-card">
+          <div class="testimonio-stars">★★★★★</div>
+          <p class="testimonio-text">"Reservamos el circuito de cenotes para nuestra luna de miel y fue lo mejor de todo el viaje. Atención impecable, puntuales y muy organizados. Definitivamente volveremos."</p>
+          <div class="testimonio-author">
+            <div class="author-avatar">CL</div>
+            <div>
+              <strong>Carlos y Laura</strong>
+              <span>Guadalajara · Enero 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACTO ───────────────────────────────────────────────── -->
+  <section class="section contacto-section" id="contacto">
+    <div class="container">
+      <div class="contacto-grid">
+        <div class="contacto-info">
+          <p class="section-eyebrow">Hablemos</p>
+          <h2 class="section-title">Planifica tu<br><em>experiencia perfecta</em></h2>
+          <p class="contacto-desc">Cuéntanos qué quieres vivir y nosotros diseñamos el tour ideal para ti. Respondemos en menos de 24 horas.</p>
+          <div class="contacto-medios">
+            <div class="medio">
+              <div class="medio-icon">📍</div>
+              <div>
+                <strong>Ubicación</strong>
+                <span>Mérida, Yucatán, México</span>
+              </div>
+            </div>
+            <div class="medio">
+              <div class="medio-icon">📱</div>
+              <div>
+                <strong>WhatsApp</strong>
+                <a href="https://wa.me/529991234567" target="_blank" rel="noopener noreferrer">+52 999 123 4567</a>
+              </div>
+            </div>
+            <div class="medio">
+              <div class="medio-icon">✉️</div>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:contacto@yucatanexplorer.mx">contacto@yucatanexplorer.mx</a>
+              </div>
+            </div>
+            <div class="medio">
+              <div class="medio-icon">🕐</div>
+              <div>
+                <strong>Horario de atención</strong>
+                <span>Lun–Sáb: 8:00 AM – 7:00 PM (CST)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="contacto-form-wrapper">
+          <form class="contacto-form" id="contactForm" novalidate>
+            <!-- Honeypot anti-spam (oculto para humanos) -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">No llenar</label>
+              <input type="text" id="website" name="honeypot" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nombre completo <span class="required">*</span></label>
+                <input type="text" id="name" name="name" placeholder="Tu nombre" maxlength="100" autocomplete="name" required />
+                <span class="form-error" id="nameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Correo electrónico <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="tu@correo.com" maxlength="254" autocomplete="email" required />
+                <span class="form-error" id="emailError"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Teléfono / WhatsApp</label>
+                <input type="tel" id="phone" name="phone" placeholder="+52 999 000 0000" maxlength="20" autocomplete="tel" />
+                <span class="form-error" id="phoneError"></span>
+              </div>
+              <div class="form-group">
+                <label for="tour">Tour de interés</label>
+                <select id="tour" name="tour">
+                  <option value="">Selecciona un tour...</option>
+                  <option value="chichen-itza">Chichén Itzá & Cenote Sagrado</option>
+                  <option value="celestun">Flamingos en Celestún</option>
+                  <option value="uxmal">Uxmal & Ruta Puuc</option>
+                  <option value="cenotes">Circuito de Cenotes</option>
+                  <option value="izamal">Izamal, Ciudad Dorada</option>
+                  <option value="merida-city">Mérida Histórica & Gastronómica</option>
+                  <option value="muyil">Muyil & Sian Ka'an</option>
+                  <option value="holbox">Holbox: Tiburones Ballena</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensaje <span class="required">*</span></label>
+              <textarea id="message" name="message" placeholder="Cuéntanos: fechas aproximadas, número de personas, intereses especiales, preguntas..." rows="5" maxlength="1000" required></textarea>
+              <div class="message-meta">
+                <span class="form-error" id="messageError"></span>
+                <span class="char-count" id="charCount">0/1000</span>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <p class="form-privacy">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Tus datos son confidenciales y nunca serán compartidos.
+              </p>
+              <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                <span class="btn-text">Enviar mensaje</span>
+                <span class="btn-loading hidden">Enviando...</span>
+              </button>
+            </div>
+
+            <!-- Estado del formulario -->
+            <div class="form-status hidden" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" class="nav-logo">
+            <span class="logo-symbol">✦</span>
+            <span class="logo-text">Yucatán Explorer</span>
+          </a>
+          <p class="footer-tagline">Experiencias auténticas en el corazón de la Península de Yucatán desde 2016.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="https://wa.me/529991234567" aria-label="WhatsApp" rel="noopener noreferrer" target="_blank">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Tours</h4>
+          <ul>
+            <li><a href="#tours">Chichén Itzá</a></li>
+            <li><a href="#tours">Flamingos Celestún</a></li>
+            <li><a href="#tours">Circuito de Cenotes</a></li>
+            <li><a href="#tours">Uxmal & Ruta Puuc</a></li>
+            <li><a href="#tours">Ver todos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Información</h4>
+          <ul>
+            <li><a href="#nosotros">Sobre nosotros</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="#">Política de cancelación</a></li>
+            <li><a href="#">Aviso de privacidad</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul class="footer-contact">
+            <li>Mérida, Yucatán, México</li>
+            <li><a href="tel:+529991234567">+52 999 123 4567</a></li>
+            <li><a href="mailto:contacto@yucatanexplorer.mx">contacto@yucatanexplorer.mx</a></li>
+            <li>Lun–Sáb: 8:00 AM – 7:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Yucatán Explorer Tours. Todos los derechos reservados.</p>
+        <p>Hecho con ❤️ en Mérida, Yucatán</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón WhatsApp flotante -->
+  <a href="https://wa.me/529991234567" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contáctanos por WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
